@@ -1,0 +1,78 @@
+server:
+  port: 8085
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/curate?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&serverTimezone=Asia/Seoul
+    username: hyunse
+    password: Gp@2938563
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update        # 개발: update | 운영: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        default_batch_fetch_size: 100
+
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Asia/Seoul
+
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+      file-size-threshold: 2MB
+
+
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+
+jwt:
+  secret: curate-super-secret-key-2025-must-be-very-very-very-long-long-long-long-long-long-long
+  access-token-expiration: 1800000   # 30분 (ms)
+  refresh-token-expiration: 604800000 # 7일 (ms)
+
+
+file:
+  upload:
+    path: ./uploads/
+    pdf: ${file.upload.path}pdf/
+    temp: ${file.upload.path}temp/
+
+
+ai:
+  openai:
+    api-key: ${OPENAI_API_KEY}  # 환경변수로 관리 (보안)
+    model: gpt-4o-mini
+    url: https://api.openai.com/v1/chat/completions
+  claude:
+    api-key: ${CLAUDE_API_KEY}
+    model: claude-3-5-sonnet-20241022
+
+
+logging:
+  level:
+    com.curate: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql: trace
+    org.springframework.security: debug
