@@ -19,7 +19,7 @@ public class GraphController {
     private final GraphService graphService;
     private final UserRepository userRepository;
 
-    // User Graph (북마크 태그 기반)
+    // User Graph (북마크 기반)
     @GetMapping("/user")
     public GraphResponse userGraph(Authentication auth) {
         User user = userRepository.findByEmail(auth.getName())
@@ -27,12 +27,10 @@ public class GraphController {
         return graphService.buildUserGraph(user);
     }
 
-    // AI Graph (검색 키워드 기반)
+    // AI Graph (전체 Summary 기반)
     @GetMapping("/ai")
-    public GraphResponse aiGraph(Authentication auth) {
-        User user = userRepository.findByEmail(auth.getName())
-                .orElseThrow();
-        return graphService.buildAiGraph(user);
+    public GraphResponse aiGraph() {
+        return graphService.buildAiGraph();
     }
 
     // 상세 조회

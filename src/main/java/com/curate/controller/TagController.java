@@ -102,8 +102,10 @@ public class TagController {
     ) {
         SummaryCard card = cardRepository.findById(cardId).orElseThrow();
 
+        String normalized = name.trim().toLowerCase();
+
         cardTagRepository.findByCard(card).stream()
-                .filter(ct -> ct.getTag().getName().equals(name))
+                .filter(ct -> ct.getTag().getName().equals(normalized))
                 .findFirst()
                 .ifPresent(cardTagRepository::delete);
 
