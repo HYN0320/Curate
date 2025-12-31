@@ -12,5 +12,5 @@ public interface SummaryCardRepository extends JpaRepository<SummaryCard, Long> 
 
     List<SummaryCard> findBookmarkedByUser(User user);
 
-//    List<SummaryCard> findByKeywordsContaining(String keyword);
+    List<SummaryCard> findByKeywordsContaining(String keyword);
 }

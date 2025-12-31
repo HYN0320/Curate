@@ -45,6 +45,7 @@ public class SecurityConfig {
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(Arrays.asList("*"));
         config.setExposedHeaders(Arrays.asList("Authorization"));
+        config.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
@@ -66,7 +67,6 @@ public class SecurityConfig {
                         .requestMatchers("/summary/stream").permitAll()
 
                         .requestMatchers("/auth/**").permitAll()
-
                         .requestMatchers("/summary/**").authenticated()
                         .requestMatchers("/graph/**").authenticated()
                         .requestMatchers("/card/**").authenticated()

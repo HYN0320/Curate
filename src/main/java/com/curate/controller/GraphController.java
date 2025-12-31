@@ -1,6 +1,7 @@
 package com.curate.controller;
 
 import com.curate.domain.user.User;
+import com.curate.dto.card.SummaryCardResponse;
 import com.curate.dto.graph.GraphResponse;
 import com.curate.service.GraphService;
 import com.curate.repository.UserRepository;
@@ -27,15 +28,14 @@ public class GraphController {
         return graphService.buildUserGraph(user);
     }
 
-    // AI Graph (전체 Summary 기반)
-    @GetMapping("/ai")
-    public GraphResponse aiGraph() {
-        return graphService.buildAiGraph();
+    @GetMapping("/all")
+    public GraphResponse allGraph() {
+        return graphService.buildAllGraph();
     }
 
-    // 상세 조회
     @GetMapping("/detail")
-    public List<?> detail(@RequestParam String keyword) {
+    public List<SummaryCardResponse> detail(@RequestParam String keyword) {
         return graphService.getDetail(keyword);
     }
+
 }

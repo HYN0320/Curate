@@ -5,8 +5,10 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class GraphEdge {
-    private Long source;
-    private Long target;
-    private int weight;
+public class GraphNode {
+    private String id;
+    private int size;
+    private int category;
+    private String title;    // 카드용
+    private String summary;  // 카드용
 }

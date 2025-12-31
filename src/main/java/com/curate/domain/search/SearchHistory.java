@@ -6,7 +6,6 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Getter
@@ -30,6 +29,4 @@ public class SearchHistory {
     private SummaryCard summaryCard;  // 🔥 히스토리를 클릭하면 카드 불러오도록
 
     private LocalDateTime createdAt;
-
-
 }

@@ -3,7 +3,6 @@ package com.curate.domain.card;
 import com.curate.converter.StringListConverter;
 import com.curate.domain.BaseEntity;
 import com.curate.domain.file.PdfFile;
-import com.curate.domain.search.FloatListConverter;
 import com.curate.domain.user.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -13,15 +12,11 @@ import java.util.List;
 
 @Entity
 @Table(name = "summary_card")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor @Builder
 public class SummaryCard extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long cardId;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -40,6 +35,7 @@ public class SummaryCard extends BaseEntity {
     @CollectionTable(name = "summary_keywords", joinColumns = @JoinColumn(name = "summary_id"))
     @Column(name = "keyword")
     private List<String> keywords = new ArrayList<>();
+
 
     private String category;
 
